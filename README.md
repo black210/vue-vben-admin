@@ -1,3 +1,5 @@
+> 小满前端初版：运行 `pnpm dev:xiaoman`，入口为采购制单。详见 [小满使用说明](README.xiaoman.md)。
+
 <div align="center">
   <a href="https://github.com/anncwb/vue-vben-admin">
     <img alt="VbenAdmin Logo" width="215" src="https://unpkg.com/@vbenjs/static-source@0.1.7/source/logo-v1.webp">
