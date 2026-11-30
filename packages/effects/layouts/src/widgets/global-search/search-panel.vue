@@ -65,7 +65,11 @@ function search(searchKey: string) {
   // 遍历搜索项
   traverseTreeValues(searchItems.value, (item) => {
     // 如果菜单项的名称匹配正则表达式，将其添加到结果数组中
-    if (reg.test(item.name?.toLowerCase())) {
+    if (
+      !item.disabled &&
+      !item.children?.length &&
+      reg.test(item.name?.toLowerCase())
+    ) {
       results.push(item);
     }
   });
@@ -105,7 +109,7 @@ async function handleEnter() {
     return;
   }
   const to = result[index];
-  if (to) {
+  if (to && !to.disabled) {
     searchHistory.value = uniqueByField([...searchHistory.value, to], 'path');
     handleClose();
     await nextTick();
@@ -219,6 +223,13 @@ onMounted(() => {
       name: $t(item?.name),
     };
   });
+  const enabledPaths = new Set<string>();
+  traverseTreeValues(searchItems.value, (item) => {
+    if (!item.disabled && !item.children?.length) enabledPaths.add(item.path);
+  });
+  searchHistory.value = searchHistory.value.filter((item) =>
+    enabledPaths.has(item.path),
+  );
   if (searchHistory.value.length > 0) {
     searchResults.value = searchHistory.value;
   }

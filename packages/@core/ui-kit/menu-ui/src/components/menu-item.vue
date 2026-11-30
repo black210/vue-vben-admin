@@ -105,6 +105,8 @@ onBeforeUnmount(() => {
         is('collapse-show-title', collapseShowTitle),
       ]"
       role="menuitem"
+      :aria-disabled="disabled || undefined"
+      :tabindex="disabled ? -1 : undefined"
       @click.prevent.stop="handleClick"
     >
       <VbenTooltip
